@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-autoindex"
+version = "0.1.0"
+description = "Libreria desacoplada en Python para recomendacion e indexacion predictiva B-Tree mediante aprendizaje automatico."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "scikit-learn>=1.3.0",
+    "numpy>=1.24.0",
+    "sqlparse>=0.4.4",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1.0"]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+sql-autoindex = "sql_autoindex.cli:main"
